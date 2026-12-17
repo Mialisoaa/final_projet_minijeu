@@ -6,12 +6,12 @@
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 
-[node name="LieuMarche" type="Node2D"]
+[node name="LieuForet" type="Node2D"]
 script = ExtResource("1")
-nom_lieu = "marche"
-titre = "Le marché"
+nom_lieu = "foret magique"
+titre = "La foret magique"
 couleur_fond = Color(0.961, 0.902, 0.784, 1)
-dialogue_arrivee = "marche_arrivee"
+dialogue_arrivee = "foret_magique_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_baies.tscn"
 minijeu_nom = "tri_marche"
 defi_apres_pnj = true
@@ -28,9 +28,9 @@ taille = Vector2(260, 90)
 
 [node name="PnjRado" parent="." instance=ExtResource("3")]
 position = Vector2(380, 300)
-nom_affiche = "Rado"
-dialogue_id = "marche_rado"
-dialogue_apres = "marche_rado_apres"
+nom_affiche = "Orso"
+dialogue_id = "foret_magique"
+dialogue_apres = "foret_orso_apres"
 drapeau_apres = "minijeu_tri_marche_reussi"
 couleur = Color(0.894, 0.341, 0.180, 1)
 lance_minijeu = true

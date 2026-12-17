@@ -11,7 +11,7 @@
 	"Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir."
   ]
 },
-  "marche_rado": {
+  "foret_magique": {
 	"nom": "",
 	"lignes": [
 	  { "nom": "Prince", "texte": "Je suis le prince. Je cherche la princesse Elya." },
@@ -24,14 +24,14 @@
 	  { "nom": "Lumi", "texte": "Les bonnes à gauche, les piquantes à droite. À toi !" }
 	]
   },
-  "marche_rado_apres": {
+  "foret_orso_apres": {
 	"nom": "Orso",
 	"lignes": [
 	  "Au pont, ne traite jamais Grumbo de monstre."
 	],
 	"donne_objet": "Clé de bois"
   },
-  "marche_arrivee": {
+  "foret_magique_arrivee": {
 	"nom": "",
 	"lignes": [
 	  { "nom": "Lumi", "texte": "Regarde ces arbres qui brillent… Ne touche à rien !" },

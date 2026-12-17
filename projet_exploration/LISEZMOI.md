@@ -60,6 +60,15 @@ Si Godot propose de convertir le projet vers une version plus récente, acceptez
 2. Renseigner `nom_affiche`, `dialogue_id` et, si besoin, `dialogue_apres` avec `drapeau_apres`.
 3. Écrire le dialogue dans `dialogues.json`.
 
+### Lancer le minijeu en parlant à un PNJ
+
+Par défaut, un lieu lance son minijeu tout seul après le dialogue d'arrivée. Pour que le joueur doive d'abord parler à un personnage :
+
+1. Sur la racine du lieu, cocher `defi_apres_pnj`.
+2. Sur le PNJ concerné, cocher `lance_minijeu`.
+
+Le joueur arrive, lit le dialogue d'arrivée, marche jusqu'au PNJ et appuie sur E : à la fin du dialogue du PNJ, le minijeu démarre. La borne « Défi » reste verrouillée tant qu'il n'a pas parlé au PNJ, puis permet de retenter après un échec. Une fois le défi réussi, le PNJ joue son `dialogue_apres` et ne relance plus rien.
+
 ### Écrire un dialogue
 
 ```json

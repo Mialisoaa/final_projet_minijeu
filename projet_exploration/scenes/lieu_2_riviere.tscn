@@ -12,8 +12,9 @@ nom_lieu = "riviere"
 titre = "La rivière"
 couleur_fond = Color(0.839, 0.918, 0.949, 1)
 dialogue_arrivee = "riviere_arrivee"
-minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
+minijeu_scene = "res://scenes/minijeux/minijeu_bras_de_fer.tscn"
 minijeu_nom = "tri_riviere"
+defi_apres_pnj = true
 
 [node name="Depart" type="Marker2D" parent="."]
 position = Vector2(640, 540)
@@ -32,6 +33,7 @@ dialogue_id = "riviere_soa"
 dialogue_apres = "riviere_soa_apres"
 drapeau_apres = "minijeu_tri_riviere_reussi"
 couleur = Color(0.180, 0.525, 0.671, 1)
+lance_minijeu = true
 
 [node name="Borne" parent="." instance=ExtResource("5")]
 position = Vector2(920, 300)

@@ -1,72 +1,144 @@
 {
   "carte_intro": {
-	"repliques": [
-		{"nom" : "Lumi", "texte" : "Prince ! Réveille-toi ! La princesse Elya a disparu !"},
-		{"nom" : "Le prince", "texte" : "Disparue ? Mais elle était au château hier soir !"},
-		{"nom" : "Morvan", "texte" : "Elle dort désormais dans ma Ville de glace. Venez la chercher… si vous osez."},
-		{"nom" : "Le prince", "texte" : "Disparue ? Mais elle était au château hier soir !"}
-	]
-  },
-  "marche_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
-	  "Le marché est en pleine effervescence.",
-      "Rado semble avoir besoin d'aide pour trier sa marchandise."
-	]
-  },
+  "nom": "Lumi",
+  "lignes": [
+	"Prince ! Réveille-toi ! La princesse Elya a disparu !",
+	{ "nom": "Le prince", "texte": "Disparue ? Mais elle était au château hier soir !" },
+	{ "nom": "Morvan", "texte": "Elle dort désormais dans ma Ville de glace. Venez la chercher… si vous osez." },
+	{ "nom": "Le prince", "texte": "On y va. Lumi, tu connais le chemin ?" },
+	"La forêt, puis le pont, puis la glace. Facile à dire !",
+	{ "nom": "Le prince", "texte": "Alors en route. Première étape : la Forêt magique." },
+	"Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir."
+  ]
+},
   "marche_rado": {
-	"nom": "Rado",
+	"nom": "",
 	"lignes": [
-	  "Bonjour ! Mes paniers sont tous mélangés.",
-      "Va voir la borne « Défi » : trie les fruits mûrs à gauche, les abîmés à droite."
+	  { "nom": "Prince", "texte": "Je suis le prince. Je cherche la princesse Elya." },
+	  { "nom": "Orso", "texte": "Elya ? J’ai vu passer un nuage de givre vers le nord." },
+	  { "nom": "Prince", "texte": "Vers le pont ! Vous pouvez nous ouvrir le chemin ?" },
+	  { "nom": "Orso", "texte": "Je pourrais. Mais j’ai perdu mes lunettes et mon dîner est tout mélangé." },
+	  { "nom": "Lumi", "texte": "Vos lunettes sont sur votre tête." },
+	  { "nom": "Orso", "texte": "Ah ! Merveilleux. Reste le dîner." },
+	  { "nom": "Orso", "texte": "Sépare les bonnes baies des baies qui font éternuer." },
+	  { "nom": "Lumi", "texte": "Les bonnes à gauche, les piquantes à droite. À toi !" }
 	]
   },
   "marche_rado_apres": {
-	"nom": "Rado",
+	"nom": "Orso",
 	"lignes": [
-	  "Merci, tu m'as sauvé la matinée !",
-      "Prends cette clé de bois. Elle ouvrira le chemin de la rivière."
+	  "Au pont, ne traite jamais Grumbo de monstre."
 	],
 	"donne_objet": "Clé de bois"
   },
-  "riviere_arrivee": {
-	"nom": "Narrateur",
+  "marche_arrivee": {
+	"nom": "",
 	"lignes": [
-      "L'eau coule doucement. Soa pêche sur la berge."
+	  { "nom": "Lumi", "texte": "Regarde ces arbres qui brillent… Ne touche à rien !" },
+	  { "nom": "Orso", "texte": "Hou hou… Qui marche sur mes racines ?" }
+	]
+  },
+  "foret_echec": {
+	"nom": "",
+	"lignes": [
+	  { "nom": "Orso", "texte": "Atchoum ! Celle-là n’était pas bonne. Recommençons." },
+	  { "nom": "Lumi", "texte": "Prends ton temps, regarde bien les couleurs." }
+	]
+  },
+  "foret_reussite": {
+	"nom": "",
+	"lignes": [
+	  { "nom": "Orso", "texte": "Un dîner parfait ! Tu as l’œil, petite." },
+	  { "nom": "Orso", "texte": "Prends cette plume. Elle éclaire ce que la peur cache." },
+	  { "nom": "Prince", "texte": "Merci, Orso. Elle est toute chaude." },
+	  { "nom": "Orso", "texte": "Au pont, ne traite jamais Grumbo de monstre." },
+	  { "nom": "Prince", "texte": "Promis." },
+	  { "nom": "Lumi", "texte": "Le passage s’ouvre ! En avant !" }
+	]
+  },
+  "riviere_arrivee": {
+	"nom": "",
+	"lignes": [
+		{"nom": "Grumbo","texte": "STOP ! Personne ne passe sur mon pont !" },
+		{"nom": "Lumi ","texte": "Oh là là, il est encore plus grand que prévu." }
 	]
   },
   "riviere_soa": {
-	"nom": "Soa",
+	"nom": "",
 	"lignes": [
-      "Les poissons ne mordent plus. Peux-tu m'aider à trier mes prises ?"
+		{"nom": "Le prince","texte": "Bonjour, Grumbo. Nous devons rejoindre la Ville de glace." },
+		{"nom": "Grumbo ","texte": "Tu… tu m’as dit bonjour ? D’habitude, les gens crient." },
+		{"nom": "Le prince ","texte": "Pourquoi crierais-je ? Vous gardez juste votre pont." },
+		{"nom": "Grumbo", "texte": "Hum. Le sorcier a gelé mon jardin en passant. Je suis de mauvaise humeur."},
+		{"nom": "Le prince", "texte": "Il a aussi enlevé mon amie. Aidez-nous."},
+		{"nom": "Grumbo", "texte": "La règle est la règle : bats-moi au bras de fer."},
+		{"nom": "Lumi", "texte": "Tu as vu la taille de son bras ?"},
+		{"nom": "Le prince", "texte": "Je n’ai pas besoin d’être grande. Juste de ne pas lâcher."}
+	]
+  },
+"pont_reussite": {
+	"nom": "",
+	"lignes": [
+	  { "nom": "Grumbo", "texte": "Aïe ! Battu par une demi-portion !" },
+	  { "nom": "Le prince", "texte": "Une demi-portion qui ne lâche jamais." },
+	  { "nom": "Grumbo", "texte": "Tiens, la clé de la porte de glace. Je l’avais ramassée." },
+	  { "nom": "Le prince", "texte": "Quand le sorcier sera parti, votre jardin refleurira." },
+	  { "nom": "Grumbo", "texte": "Snif… Passe vite, avant que je pleure." },
+	  { "nom": "Lumi", "texte": "Trop tard, il pleure." }
 	]
   },
   "riviere_soa_apres": {
-	"nom": "Soa",
+	"nom": "Grumbo",
 	"lignes": [
-	  "Bravo ! Voici une plume de héron, un porte-bonheur.",
-      "Tojo t'attend en haut de la colline."
+	  "Utilise la clé de la porte des glaces pour entrer dans la ville de glace."
 	],
-	"donne_objet": "Plume de héron"
+	"donne_objet": "Clé de la porte des glaces"
   },
   "colline_arrivee": {
-	"nom": "Narrateur",
+	"nom": "",
 	"lignes": [
-      "Le vent souffle fort au sommet. Tojo regarde l'horizon."
+	  { "nom": "Lumi", "texte": "Brrr… Ma lumière tremble." },
+	  { "nom": "Le prince", "texte": "Reste près de moi. La plume nous montre la tour." },
+	  { "nom": "Morvan", "texte": "Vous avez franchi la forêt et le pont. Quel dommage." }
 	]
   },
   "colline_tojo": {
-	"nom": "Tojo",
+	"nom": "",
 	"lignes": [
-      "Tu as fait un long chemin. Un dernier défi, et l'histoire est complète."
+	  { "nom": "Le prince", "texte": "Rendez-nous Elya !" },
+	  { "nom": "Morvan", "texte": "Traversez d’abord ma pluie de stalactites." },
+	  { "nom": "Elya", "texte": "Aina ? C’est toi ? Attention, le plafond !" },
+	  { "nom": "Le prince", "texte": "Tiens bon, j’arrive !" },
+	  { "nom": "Lumi", "texte": "Esquive à gauche, à droite, et ne t’arrête pas !"}
+	]
+  },
+"ville_de_glace_echec": {
+	"nom": "",
+	"lignes": [
+	  { "nom": "Morvan", "texte": "Déjà à terre ? La glace est patiente." },
+	  { "nom": "Elya", "texte": "Relève-toi, prince. Je sais que tu peux le faire." }
+	]
+  },
+"ville_de_glace_reussite": {
+	"nom": "",
+	"lignes": [
+	  { "nom": "Morvan", "texte": "Impossible ! Ma glace… elle fond !" },
+	  { "nom": "Le prince", "texte": "La clé ouvre la porte. Elya, tu es libre !" },
+	  { "nom": "Elya", "texte": "Je savais que quelqu’un viendrait. Pas si vite, par contre." },
+	  { "nom": "Le prince", "texte": "On a eu de l’aide : un hibou distrait et un ogre sensible." },
+	  { "nom": "Lumi", "texte": "Et une luciole extraordinaire !" },
+	  { "nom": "Elya", "texte": "Le cristal peut réchauffer tout le royaume. Tu le tiens avec moi ?" },
+	  { "nom": "Le prince", "texte": "Ensemble." },
+	  { "nom": "Morvan", "texte": "Gardez votre printemps… Je reviendrai avec l’hiver." },
+	  { "nom": "Grumbo", "texte": "Mes fleurs ! Mes fleurs sont revenues !" },
+	  { "nom": "Orso", "texte": "Hou hou ! Qui a encore pris mes lunettes ?" }
 	]
   },
   "colline_tojo_apres": {
-	"nom": "Tojo",
+	"nom": "Morvan",
 	"lignes": [
-	  "Tu as réuni tous les indices.",
-      "Voici la fin de cet exemple. À vous d'écrire la vraie histoire !"
+	  "Gardez votre printemps… Je reviendrai avec l’hiver."
 	],
-	"pose_drapeau": "fin_jeu"
+	"pose_drapeau": "Vous avez réussi à sauver la princesse !"
   }
 }

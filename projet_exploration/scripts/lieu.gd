@@ -7,7 +7,8 @@ extends Node2D
 ##   - les murs autour de l'écran ;
 ##   - le placement du joueur sur le bon repère à l'arrivée ;
 ##   - le dialogue d'arrivée (joué une seule fois) ;
-##   - le lancement automatique du minijeu à la première arrivée ;
+##   - le lancement automatique du minijeu à la première arrivée
+##     (sauf si « defi_apres_pnj » : alors c'est un PNJ qui le lance) ;
 ##   - une petite barre d'information (titre du lieu et objets).
 ##
 ## Repères attendus dans la scène (noeuds nommés) :
@@ -21,6 +22,10 @@ extends Node2D
 @export var dialogue_arrivee := ""
 @export_file("*.tscn") var minijeu_scene := ""
 @export var minijeu_nom := ""
+## Si vrai : le minijeu ne démarre pas tout seul à l'arrivée. Le joueur doit
+## d'abord parler à un PNJ dont « lance_minijeu » est coché ; c'est la fin de
+## son dialogue qui lance le défi. La borne reste verrouillée avant cela.
+@export var defi_apres_pnj := false
 @export var taille_ecran := Vector2(1280, 720)
 
 var _label_hud: Label
@@ -45,16 +50,29 @@ func _sequence_arrivee() -> void:
 	if dialogue_arrivee != "" and not GameState.a_drapeau("vu_" + nom_lieu):
 		GameState.poser_drapeau("vu_" + nom_lieu)
 		await Dialogue.jouer(dialogue_arrivee)
-	if minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
+	if minijeu_scene != "" and not defi_apres_pnj and not GameState.minijeu_tente(minijeu_nom):
 		lancer_minijeu()
 
 
-## Lance le minijeu du lieu (appelée à l'arrivée ou par la borne).
+## Drapeau posé quand le joueur a parlé au PNJ qui ouvre le défi.
+func drapeau_defi_ouvert() -> String:
+	return "defi_ouvert_" + nom_lieu
+
+
+## Appelée par le PNJ : le défi est désormais accessible (borne comprise).
+func ouvrir_defi() -> void:
+	GameState.poser_drapeau(drapeau_defi_ouvert())
+
+
+## Lance le minijeu du lieu (appelée à l'arrivée, par la borne ou par un PNJ).
 func lancer_minijeu() -> void:
 	if minijeu_scene == "" or Dialogue.actif or Transition.occupe:
 		return
 	if GameState.minijeu_reussi(minijeu_nom):
 		Dialogue.dire("", "Ce défi est déjà réussi.")
+		return
+	if defi_apres_pnj and not GameState.a_drapeau(drapeau_defi_ouvert()):
+		Dialogue.dire("", "Va d'abord parler au personnage du lieu.")
 		return
 	GameState.minijeu_en_cours = minijeu_nom
 	GameState.lieu_retour = scene_file_path

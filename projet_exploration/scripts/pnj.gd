@@ -5,20 +5,30 @@ extends Interactif
 ## dialogue_id    : dialogue joué par défaut (identifiant dans dialogues.json)
 ## dialogue_apres : dialogue joué quand le drapeau « drapeau_apres » est posé
 ##                  (par exemple après la réussite d'un minijeu)
+## lance_minijeu  : à la fin de son dialogue, ce PNJ lance le minijeu du lieu
+##                  (à utiliser avec « defi_apres_pnj » coché sur le lieu)
 
 @export var nom_affiche := "PNJ"
 @export var dialogue_id := ""
 @export var dialogue_apres := ""
 @export var drapeau_apres := ""
 @export var couleur := Color("E4572E")
+@export var lance_minijeu := false
 
 
 func interagir() -> void:
 	var id := dialogue_id
-	if dialogue_apres != "" and GameState.a_drapeau(drapeau_apres):
+	var defi_reussi := dialogue_apres != "" and GameState.a_drapeau(drapeau_apres)
+	if defi_reussi:
 		id = dialogue_apres
 	if id != "":
 		await Dialogue.jouer(id)
+	# Le dialogue d'introduction est fini : place au défi.
+	if lance_minijeu and not defi_reussi:
+		var lieu := get_parent() as Lieu
+		if lieu != null:
+			lieu.ouvrir_defi()
+			lieu.lancer_minijeu()
 
 
 func _draw() -> void:

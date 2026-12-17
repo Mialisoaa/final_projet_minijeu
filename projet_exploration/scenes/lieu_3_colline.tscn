@@ -12,8 +12,9 @@ nom_lieu = "colline"
 titre = "La colline"
 couleur_fond = Color(0.882, 0.922, 0.796, 1)
 dialogue_arrivee = "colline_arrivee"
-minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
+minijeu_scene = "res://scenes/minijeux/minijeu_esquive.tscn"
 minijeu_nom = "tri_colline"
+defi_apres_pnj = true
 
 [node name="Depart" type="Marker2D" parent="."]
 position = Vector2(640, 540)
@@ -32,6 +33,7 @@ dialogue_id = "colline_tojo"
 dialogue_apres = "colline_tojo_apres"
 drapeau_apres = "minijeu_tri_colline_reussi"
 couleur = Color(0.478, 0.306, 0.671, 1)
+lance_minijeu = true
 
 [node name="Borne" parent="." instance=ExtResource("5")]
 position = Vector2(920, 300)

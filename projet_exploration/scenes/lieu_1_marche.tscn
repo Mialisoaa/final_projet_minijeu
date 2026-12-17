@@ -12,8 +12,9 @@ nom_lieu = "marche"
 titre = "Le marché"
 couleur_fond = Color(0.961, 0.902, 0.784, 1)
 dialogue_arrivee = "marche_arrivee"
-minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
+minijeu_scene = "res://scenes/minijeux/minijeu_baies.tscn"
 minijeu_nom = "tri_marche"
+defi_apres_pnj = true
 
 [node name="Depart" type="Marker2D" parent="."]
 position = Vector2(640, 540)
@@ -32,6 +33,7 @@ dialogue_id = "marche_rado"
 dialogue_apres = "marche_rado_apres"
 drapeau_apres = "minijeu_tri_marche_reussi"
 couleur = Color(0.894, 0.341, 0.180, 1)
+lance_minijeu = true
 
 [node name="Borne" parent="." instance=ExtResource("5")]
 position = Vector2(920, 300)

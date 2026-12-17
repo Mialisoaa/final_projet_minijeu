@@ -6,6 +6,10 @@ extends CanvasLayer
 ##   await Dialogue.dire("Nom", "Une réplique")    # réplique rapide, sans fichier
 ##
 ## Les répliques se modifient dans dialogues/dialogues.json, sans toucher au code.
+##
+## Dans « lignes », une réplique peut être :
+##   - un simple texte  -> dit par le « nom » du bloc
+##   - {"nom": "...", "texte": "..."}  -> dite par un autre personnage (dialogue à plusieurs voix)
 
 signal dialogue_fini
 
@@ -16,6 +20,7 @@ var actif := false
 
 var _donnees: Dictionary = {}
 var _lignes: Array = []
+var _nom_defaut := ""
 var _index := 0
 var _effets: Dictionary = {}
 var _panneau: PanelContainer
@@ -50,15 +55,23 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 	_lignes = lignes
 	_effets = effets
 	_index = 0
-	_label_nom.text = nom
-	_label_nom.visible = nom != ""
+	_nom_defaut = nom
 	_panneau.visible = true
 	_afficher_ligne()
 	await dialogue_fini
 
 
 func _afficher_ligne() -> void:
-	var texte := str(_lignes[_index])
+	var ligne = _lignes[_index]
+	var nom := _nom_defaut
+	var texte: String
+	if ligne is Dictionary:
+		nom = str(ligne.get("nom", _nom_defaut))
+		texte = str(ligne.get("texte", ""))
+	else:
+		texte = str(ligne)
+	_label_nom.text = nom
+	_label_nom.visible = nom != ""
 	_label_texte.text = texte
 	_label_texte.visible_ratio = 0.0
 	if _tween:

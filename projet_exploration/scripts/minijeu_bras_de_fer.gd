@@ -8,8 +8,9 @@ extends Minijeu
 ## À la victoire, le dialogue « dialogue_reussite » (dialogues.json) est joué
 ## avant l'écran de fin.
 
-## Dialogue joué quand le joueur gagne (laisser vide pour n'en jouer aucun).
+## Dialogues joués selon le résultat (laisser vide pour n'en jouer aucun).
 @export var dialogue_reussite := "pont_reussite"
+@export var dialogue_echec := "pont_echec"
 
 const DUREE = 45.0   # temps max en secondes
 const GAIN = 5.0     # points gagnés par appui
@@ -49,7 +50,9 @@ func _process(delta: float) -> void:
 	jauge.value -= PERTE * delta  # la jauge redescend seule
 	label_temps.text = str(maxi(ceili(temps), 0))
 
-	if temps <= 0:
+	if jauge.value <= 0:
+		_finir(false, 0)
+	elif temps <= 0:
 		_finir(false, int(jauge.value))
 
 
@@ -72,11 +75,13 @@ func _placer_cube() -> void:
 func _finir(reussi: bool, points: int) -> void:
 	_actif = false
 	message.text = "Gagné !" if reussi else "Perdu !"
-	if reussi and dialogue_reussite != "":
-		# Une image d'attente : la touche qui vient de faire gagner ne doit pas
+
+	var dialogue := dialogue_reussite if reussi else dialogue_echec
+	if dialogue != "":
+		# Une image d'attente : la touche qui vient de finir le jeu ne doit pas
 		# aussi faire avancer la première réplique.
 		await get_tree().process_frame
-		await Dialogue.jouer(dialogue_reussite)
+		await Dialogue.jouer(dialogue)
 		if not is_inside_tree():
 			return
 	terminer(reussi, points)  # classe Minijeu : enregistrement, écran de fin, retour au lieu

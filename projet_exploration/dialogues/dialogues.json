@@ -87,6 +87,13 @@
 	  { "nom": "Lumi", "texte": "Trop tard, il pleure." }
 	]
   },
+	"pont_echec": {
+	"nom": "",
+	"lignes": [
+	  { "nom": "Grumbo", "texte": "Ha ! Presque ! Tu veux une revanche ?" },
+	  { "nom": "Lumi", "texte": "Plus vite, prince ! Ne relâche pas !" }
+	]
+  },
   "riviere_soa_apres": {
 	"nom": "Grumbo",
 	"lignes": [

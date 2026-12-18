@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://dbrvcrcftjy0h" path="res://img/perso/Grumbo perso.png" id="5_ybwm5"]
 
 [node name="LieuRiviere" type="Node2D" unique_id=380679052]
 script = ExtResource("1")
@@ -32,7 +33,7 @@ libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
 [node name="PnjSoa" parent="." unique_id=2041208716 instance=ExtResource("3")]
-position = Vector2(630, 325)
+position = Vector2(610, 325)
 nom_affiche = "Grumbo"
 dialogue_id = "pont_grumbo"
 dialogue_apres = "pont_grumbo_apres"
@@ -40,7 +41,12 @@ drapeau_apres = "minijeu_bras_de_fer_reussi"
 couleur = Color(0.18, 0.525, 0.671, 1)
 lance_minijeu = true
 
+[node name="Sprite2D" type="Sprite2D" parent="PnjSoa" unique_id=1391931316]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_ybwm5")
+
 [node name="Borne" parent="." unique_id=685903255 instance=ExtResource("5")]
+visible = false
 position = Vector2(920, 300)
 libelle = "Défi"
 

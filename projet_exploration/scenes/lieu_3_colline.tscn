@@ -1,12 +1,13 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://doq0tcunj06st"]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://bidtp57ve40qv" path="res://img/lieu/Gemini_Generated_Image_07f1fc4aa571c724.jpeg" id="2_3705n"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 
-[node name="LieuColline" type="Node2D"]
+[node name="LieuColline" type="Node2D" unique_id=627786916]
 script = ExtResource("1")
 nom_lieu = "Ville de glace"
 titre = "La ville de glace"
@@ -16,18 +17,22 @@ minijeu_scene = "res://scenes/minijeux/minijeu_esquive.tscn"
 minijeu_nom = "tri_colline"
 defi_apres_pnj = true
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=445354400]
+position = Vector2(640, 360)
+texture = ExtResource("2_3705n")
+
+[node name="Depart" type="Marker2D" parent="." unique_id=704586256]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=1460616728 instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisColline"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="PnjTojo" parent="." instance=ExtResource("3")]
-position = Vector2(380, 300)
+[node name="PnjTojo" parent="." unique_id=1938582469 instance=ExtResource("3")]
+position = Vector2(640, 250)
 nom_affiche = "Morvan"
 dialogue_id = "colline_tojo"
 dialogue_apres = "colline_tojo_apres"
@@ -35,10 +40,11 @@ drapeau_apres = "minijeu_tri_colline_reussi"
 couleur = Color(0.478, 0.306, 0.671, 1)
 lance_minijeu = true
 
-[node name="Borne" parent="." instance=ExtResource("5")]
+[node name="Borne" parent="." unique_id=841861038 instance=ExtResource("5")]
+visible = false
 position = Vector2(920, 300)
 libelle = "Défi"
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=256891010 instance=ExtResource("2")]
 position = Vector2(640, 540)
-scale = Vector2(1.5, 1.5)
+scale = Vector2(2.5, 2.5)

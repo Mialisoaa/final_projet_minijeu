@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://e15xoyqghqk" path="res://img/perso/Orso perso.png" id="5_fhpyq"]
 [ext_resource type="Texture2D" uid="uid://br0ybj1andkfa" path="res://img/lieu/Gemini_Generated_Image_7f9c0db4b68fa33a.jpeg" id="6_cxm4h"]
 
 [node name="LieuForet" type="Node2D" unique_id=1897433916]
@@ -39,6 +40,10 @@ dialogue_apres = "foret_orso_apres"
 drapeau_apres = "minijeu_tri_marche_reussi"
 couleur = Color(0.894, 0.341, 0.18, 1)
 lance_minijeu = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PnjRado" unique_id=1430334486]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_fhpyq")
 
 [node name="Borne" parent="." unique_id=993843147 instance=ExtResource("5")]
 visible = false

@@ -41,3 +41,4 @@ libelle = "Défi"
 
 [node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(640, 540)
+scale = Vector2(1.5, 1.5)

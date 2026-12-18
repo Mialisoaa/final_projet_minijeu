@@ -13,43 +13,43 @@ titre = "La carte"
 dialogue_arrivee = "carte_intro"
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1156599101]
-position = Vector2(102, 682)
+position = Vector2(600, 682)
+
+[node name="Carte" type="Sprite2D" parent="Depart" unique_id=345148601]
+position = Vector2(40, -322)
+texture = ExtResource("3_v674f")
 
 [node name="DepuisMarche" type="Marker2D" parent="." unique_id=1794083139]
-position = Vector2(207, 221)
+position = Vector2(350, 150)
 
 [node name="DepuisRiviere" type="Marker2D" parent="." unique_id=2087347235]
-position = Vector2(664, 194)
+position = Vector2(1100, 270)
 
 [node name="DepuisColline" type="Marker2D" parent="." unique_id=435964432]
-position = Vector2(1113, 266)
+position = Vector2(1120, 250)
 
 [node name="SortieMarche" parent="." unique_id=1222275881 instance=ExtResource("3")]
-position = Vector2(200, 105)
+position = Vector2(420, 50)
 destination = "res://scenes/lieu_1_marche.tscn"
 libelle = "Marché"
 message_bloque = "Va vers la foret."
-taille = Vector2(220, 150)
+taille = Vector2(200, 150)
 
 [node name="SortieRiviere" parent="." unique_id=1416280338 instance=ExtResource("3")]
-position = Vector2(815, 245)
+position = Vector2(915, 245)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Rivière"
 drapeau_requis = "minijeu_tri_marche_reussi"
 message_bloque = "Passe d'abord vers la foret magique !"
-taille = Vector2(220, 150)
+taille = Vector2(50, 50)
 
 [node name="SortieColline" parent="." unique_id=678201527 instance=ExtResource("3")]
-position = Vector2(1090, 150)
+position = Vector2(1200, 150)
 destination = "res://scenes/lieu_3_colline.tscn"
 libelle = "Colline"
 drapeau_requis = "minijeu_bras_de_fer_reussi"
 message_bloque = "Il faut d'abord passer par le pont."
-taille = Vector2(220, 150)
-
-[node name="Carte" type="Sprite2D" parent="." unique_id=345148601]
-position = Vector2(640, 360)
-texture = ExtResource("3_v674f")
+taille = Vector2(150, 120)
 
 [node name="carteMasque" type="Sprite2D" parent="." unique_id=853745993]
 visible = false
@@ -58,4 +58,5 @@ texture = ExtResource("4_4esn3")
 
 [node name="Joueur" parent="." unique_id=1241182829 node_paths=PackedStringArray("walk_mask") instance=ExtResource("2")]
 position = Vector2(600, 682)
+scale = Vector2(1, 1)
 walk_mask = NodePath("../carteMasque")

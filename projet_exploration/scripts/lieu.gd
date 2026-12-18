@@ -29,6 +29,7 @@ extends Node2D
 @export var taille_ecran := Vector2(1280, 720)
 
 var _label_hud: Label
+var _timer_clignotement: Timer
 
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_placer_joueur()
 	if has_node("Borne"):
 		get_node("Borne").active.connect(lancer_minijeu)
+	_demarrer_clignotement()
 	GameState.objet_ajoute.connect(_on_objet_ajoute)
 	_sequence_arrivee()
 
@@ -77,6 +79,23 @@ func lancer_minijeu() -> void:
 	GameState.minijeu_en_cours = minijeu_nom
 	GameState.lieu_retour = scene_file_path
 	Transition.aller_vers(minijeu_scene)
+
+
+func _demarrer_clignotement() -> void:
+	if not has_node("LieuClignote"):
+		return
+	_timer_clignotement = Timer.new()
+	_timer_clignotement.wait_time = 0.5
+	_timer_clignotement.one_shot = false
+	_timer_clignotement.autostart = true
+	add_child(_timer_clignotement)
+	_timer_clignotement.timeout.connect(_clignoter)
+
+
+func _clignoter() -> void:
+	var lieu := get_node_or_null("LieuClignote")
+	if lieu != null:
+		lieu.visible = not lieu.visible
 
 
 func _placer_joueur() -> void:

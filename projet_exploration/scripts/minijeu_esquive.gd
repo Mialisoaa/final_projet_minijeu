@@ -11,11 +11,11 @@ extends Minijeu
 ## (identifiant dans dialogues.json ; laisser vide pour n'en jouer aucun).
 @export var dialogue_reussite := "ville_de_glace_reussite"
 
-const DUREE = 45.0            # temps à tenir en secondes
+const DUREE = 30.0            # temps à tenir en secondes
 const VIES = 3                # vies au départ
-const VITESSE_JOUEUR = 500.0  # pixels par seconde
-const VITESSE_CHUTE = 300.0   # vitesse des stalactites
-const DELAI = 0.6             # secondes entre deux stalactites
+const VITESSE_JOUEUR = 350.0  # pixels par seconde
+const VITESSE_CHUTE = 750.0   # vitesse des stalactites
+const DELAI = 0.5             # secondes entre deux stalactites
 const OBJET_RECOMPENSE := "Cristal de liberté"
 const AIDE := "Esquive les stalactites !  ← →  ou  Q / D"
 

@@ -13,8 +13,8 @@ extends Minijeu
 @export var dialogue_echec := "pont_echec"
 
 const DUREE = 45.0   # temps max en secondes
-const GAIN = 5.0     # points gagnés par appui
-const PERTE = 8.0    # points perdus par seconde
+const GAIN = 2.0     # points gagnés par appui
+const PERTE = 9.0    # points perdus par seconde
 const Y_BAS = 400.0   # position du cube quand la jauge est vide
 const Y_HAUT = 120.0  # position du cube quand la jauge est pleine
 

@@ -8,12 +8,12 @@
 
 [node name="LieuRiviere" type="Node2D"]
 script = ExtResource("1")
-nom_lieu = "riviere"
-titre = "La rivière"
+nom_lieu = "Pont"
+titre = "Le pont"
 couleur_fond = Color(0.839, 0.918, 0.949, 1)
 dialogue_arrivee = "riviere_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_bras_de_fer.tscn"
-minijeu_nom = "tri_riviere"
+minijeu_nom = "bras_de_fer"
 defi_apres_pnj = true
 
 [node name="Depart" type="Marker2D" parent="."]
@@ -28,10 +28,10 @@ taille = Vector2(260, 90)
 
 [node name="PnjSoa" parent="." instance=ExtResource("3")]
 position = Vector2(380, 300)
-nom_affiche = "Soa"
-dialogue_id = "riviere_soa"
-dialogue_apres = "riviere_soa_apres"
-drapeau_apres = "minijeu_tri_riviere_reussi"
+nom_affiche = "Grumbo"
+dialogue_id = "pont_grumbo"
+dialogue_apres = "pont_grumbo_apres"
+drapeau_apres = "minijeu_bras_de_fer_reussi"
 couleur = Color(0.180, 0.525, 0.671, 1)
 lance_minijeu = true
 

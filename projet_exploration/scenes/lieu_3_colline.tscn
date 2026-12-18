@@ -28,7 +28,7 @@ taille = Vector2(260, 90)
 
 [node name="PnjTojo" parent="." instance=ExtResource("3")]
 position = Vector2(380, 300)
-nom_affiche = "Tojo"
+nom_affiche = "Morvan"
 dialogue_id = "colline_tojo"
 dialogue_apres = "colline_tojo_apres"
 drapeau_apres = "minijeu_tri_colline_reussi"

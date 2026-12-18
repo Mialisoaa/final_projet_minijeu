@@ -63,7 +63,7 @@
 		{"nom": "Lumi ","texte": "Oh là là, il est encore plus grand que prévu." }
 	]
   },
-  "riviere_soa": {
+  "pont_grumbo": {
 	"nom": "",
 	"lignes": [
 		{"nom": "Le prince","texte": "Bonjour, Grumbo. Nous devons rejoindre la Ville de glace." },
@@ -94,7 +94,7 @@
 	  { "nom": "Lumi", "texte": "Plus vite, prince ! Ne relâche pas !" }
 	]
   },
-  "riviere_soa_apres": {
+  "pont_grumbo_apres": {
 	"nom": "Grumbo",
 	"lignes": [
 	  "Utilise la clé de la porte des glaces pour entrer dans la ville de glace."

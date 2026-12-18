@@ -27,7 +27,7 @@ position = Vector2(1020, 400)
 position = Vector2(260, 230)
 destination = "res://scenes/lieu_1_marche.tscn"
 libelle = "Marché"
-message_bloque = "Le marché t'attend."
+message_bloque = "Va vers la foret."
 taille = Vector2(220, 150)
 
 [node name="SortieRiviere" parent="." unique_id=1416280338 instance=ExtResource("3")]
@@ -35,15 +35,15 @@ position = Vector2(640, 230)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Rivière"
 drapeau_requis = "minijeu_tri_marche_reussi"
-message_bloque = "Il faut d'abord aider Rado au marché."
+message_bloque = "Passe d'abord vers la foret magique !"
 taille = Vector2(220, 150)
 
 [node name="SortieColline" parent="." unique_id=678201527 instance=ExtResource("3")]
 position = Vector2(1020, 230)
 destination = "res://scenes/lieu_3_colline.tscn"
 libelle = "Colline"
-drapeau_requis = "minijeu_tri_riviere_reussi"
-message_bloque = "Il faut d'abord aider Soa à la rivière."
+drapeau_requis = "minijeu_bras_de_fer_reussi"
+message_bloque = "Il faut d'abord passer par le pont."
 taille = Vector2(220, 150)
 
 [node name="Joueur" parent="." unique_id=1241182829 instance=ExtResource("2")]

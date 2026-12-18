@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://bv1rhejy20u70" path="res://img/Gemini_Generated_Image_47723d2d5e3f1b6c (1).jpeg" id="3_v674f"]
 [ext_resource type="Texture2D" uid="uid://b58js2ypu0hrw" path="res://img/Gemini_Generated_Image_1c672b18e2277780.jpeg" id="4_4esn3"]
+[ext_resource type="Script" path="res://scripts/musique_fond.gd" id="5"]
+[ext_resource type="AudioStream" path="res://music/No Copyright Relaxing Fantasy Music __ Forest Walk _ Alexander Nakarada.mp3" id="6"]
 
 [node name="Carte" type="Node2D" unique_id=1587153756]
 script = ExtResource("1")
@@ -59,3 +61,7 @@ texture = ExtResource("4_4esn3")
 [node name="Joueur" parent="." unique_id=1241182829 node_paths=PackedStringArray("walk_mask") instance=ExtResource("2")]
 position = Vector2(600, 682)
 walk_mask = NodePath("../carteMasque")
+
+[node name="MusiqueCarte" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+script = ExtResource("5")

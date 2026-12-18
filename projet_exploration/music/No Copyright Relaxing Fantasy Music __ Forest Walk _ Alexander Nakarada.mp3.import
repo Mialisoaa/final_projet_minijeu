@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bpbbn3u4en124"
+path="res://.godot/imported/No Copyright Relaxing Fantasy Music __ Forest Walk _ Alexander Nakarada.mp3-dbdd3b61afaba84515dd16c2b04d4d8f.mp3str"
+
+[deps]
+
+source_file="res://music/No Copyright Relaxing Fantasy Music __ Forest Walk _ Alexander Nakarada.mp3"
+dest_files=["res://.godot/imported/No Copyright Relaxing Fantasy Music __ Forest Walk _ Alexander Nakarada.mp3-dbdd3b61afaba84515dd16c2b04d4d8f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

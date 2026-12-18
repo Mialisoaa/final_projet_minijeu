@@ -15,7 +15,7 @@ const DUREE = 30.0            # temps à tenir en secondes
 const VIES = 3                # vies au départ
 const VITESSE_JOUEUR = 350.0  # pixels par seconde
 const VITESSE_CHUTE = 750.0   # vitesse des stalactites
-const DELAI = 0.5             # secondes entre deux stalactites
+const DELAI = 0.3             # secondes entre deux stalactites
 const OBJET_RECOMPENSE := "Cristal de liberté"
 const AIDE := "Esquive les stalactites !  ← →  ou  Q / D"
 

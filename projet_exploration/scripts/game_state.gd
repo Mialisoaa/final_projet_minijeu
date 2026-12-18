@@ -1,4 +1,4 @@
-extends Node
+dextends Node
 ## État global du jeu (autoload « GameState »).
 ## Il mémorise l'avancement : drapeaux, objets, résultats des minijeux.
 ## Il définit aussi les touches du jeu (voir _creer_actions).

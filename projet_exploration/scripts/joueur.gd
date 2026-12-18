@@ -2,15 +2,16 @@ class_name Joueur
 extends CharacterBody2D
 ## Personnage contrôlé par le joueur (vue de dessus).
 ## Déplacement : flèches ou ZQSD. Interaction : E, Espace ou Entrée.
-## Remplacez le dessin (_draw) par un AnimatedSprite2D pour habiller le personnage.
+## L'apparence est le nœud AnimatedSprite2D de joueur.tscn. Animations attendues :
+## idle, walk_up, walk_down, walk_left, walk_right.
 
 @export var vitesse := 240.0
-@export var couleur := Color("76B729")
 ## Masque de marche (facultatif) : sprite dont les zones noires sont interdites.
 ## Utilisé sur la carte ; dans les lieux, laisser vide = le joueur marche librement.
 @export var walk_mask: Sprite2D
 var mask_image: Image
 var mask_size: Vector2
+@onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
 func _ready() -> void:
 	add_to_group("joueur")
@@ -24,12 +25,12 @@ func _ready() -> void:
 	zone.area_entered.connect(_on_zone_area_entered)
 	zone.area_exited.connect(_on_zone_area_exited)
 
+
 func _physics_process(delta: float) -> void:
 	if Dialogue.actif or Transition.occupe:
 		velocity = Vector2.ZERO
 	else:
 		var direction = Input.get_vector("gauche", "droite", "haut", "bas")
-
 		velocity = direction * vitesse
 
 		# Vérification horizontale
@@ -40,7 +41,10 @@ func _physics_process(delta: float) -> void:
 		if not est_autorise(global_position + Vector2(0, velocity.y * delta)):
 			velocity.y = 0
 
+		_animer()
+
 	move_and_slide()
+
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,11 +69,17 @@ func _on_zone_area_exited(cible: Area2D) -> void:
 		cible.set_proche(false)
 
 
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, 18, couleur)
-	draw_arc(Vector2.ZERO, 18, 0, TAU, 32, Color("222E76"), 3.0)
-	draw_circle(Vector2(-6, -4), 3, Color("222E76"))
-	draw_circle(Vector2(6, -4), 3, Color("222E76"))
+## Choisit l'animation selon la direction réelle du déplacement.
+func _animer() -> void:
+	if sprite == null:
+		return
+	if velocity == Vector2.ZERO:
+		sprite.play("idle")
+	elif abs(velocity.x) > abs(velocity.y):
+		sprite.play("walk_right" if velocity.x > 0 else "walk_left")
+	else:
+		sprite.play("walk_down" if velocity.y > 0 else "walk_up")
+
 
 func est_autorise(position_joueur: Vector2) -> bool:
 	# Pas de masque (lieux) : on peut aller partout.

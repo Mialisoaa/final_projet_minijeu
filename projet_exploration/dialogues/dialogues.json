@@ -141,6 +141,14 @@
 	  { "nom": "Orso", "texte": "Hou hou ! Qui a encore pris mes lunettes ?" }
 	]
   },
+  "elya_colline": {
+	"nom": "Elya",
+	"lignes": [
+	  { "nom": "Elya", "texte": "Merci de m’avoir libérée de Morvan." },
+	  { "nom": "Le prince", "texte": "Tu es libre maintenant. Retournons ensemble dans le royaume." },
+	  { "nom": "Elya", "texte": "Le printemps peut enfin revenir." }
+	]
+  },
   "colline_tojo_apres": {
 	"nom": "Morvan",
 	"lignes": [

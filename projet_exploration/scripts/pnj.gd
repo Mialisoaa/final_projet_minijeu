@@ -14,6 +14,18 @@ extends Interactif
 @export var drapeau_apres := ""
 @export var couleur := Color("E4572E")
 @export var lance_minijeu := false
+@export var texture_defaite: Texture2D
+@export var drapeau_apparition := ""
+
+
+func _ready() -> void:
+	if drapeau_apparition != "":
+		visible = GameState.a_drapeau(drapeau_apparition)
+
+	if drapeau_apres != "" and GameState.a_drapeau(drapeau_apres):
+		var sprite := get_node_or_null("Sprite2D")
+		if sprite is Sprite2D and texture_defaite != null:
+			sprite.texture = texture_defaite
 
 
 func interagir() -> void:

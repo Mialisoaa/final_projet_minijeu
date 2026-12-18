@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 [ext_resource type="Texture2D" uid="uid://o6utd4fkabo8" path="res://img/perso/Morvan.png" id="5_ojbia"]
+[ext_resource type="Texture2D" path="res://img/perso/Morvan defaite.png" id="6_morvan_defaite"]
+[ext_resource type="Texture2D" uid="uid://p44b30e15dvy" path="res://img/perso/princess.png" id="7_princess"]
 
 [node name="LieuColline" type="Node2D" unique_id=627786916]
 script = ExtResource("1")
@@ -15,7 +17,7 @@ titre = "La ville de glace"
 couleur_fond = Color(0.882, 0.922, 0.796, 1)
 dialogue_arrivee = "colline_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_esquive.tscn"
-minijeu_nom = "tri_colline"
+minijeu_nom = "esquive"
 defi_apres_pnj = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=445354400]
@@ -37,14 +39,28 @@ position = Vector2(641, 214)
 nom_affiche = "Morvan"
 dialogue_id = "colline_tojo"
 dialogue_apres = "colline_tojo_apres"
-drapeau_apres = "minijeu_tri_colline_reussi"
+drapeau_apres = "minijeu_esquive_reussi"
 couleur = Color(0.47843137, 0.30588236, 0.67058825, 0)
 lance_minijeu = true
+texture_defaite = ExtResource("6_morvan_defaite")
 
 [node name="Sprite2D" type="Sprite2D" parent="PnjTojo" unique_id=1111356222]
 position = Vector2(-0.9999999, -30.999996)
 scale = Vector2(0.17, 0.17)
 texture = ExtResource("5_ojbia")
+
+[node name="PnjElya" parent="." unique_id=1940000001 instance=ExtResource("3")]
+visible = false
+position = Vector2(640, 360)
+nom_affiche = "Elya"
+dialogue_id = "elya_colline"
+couleur = Color(0.47843137, 0.30588236, 0.67058825, 0)
+drapeau_apparition = "minijeu_esquive_reussi"
+
+[node name="Sprite2D" type="Sprite2D" parent="PnjElya" unique_id=1940000002]
+position = Vector2(0, -31)
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("7_princess")
 
 [node name="Borne" parent="." unique_id=841861038 instance=ExtResource("5")]
 visible = false

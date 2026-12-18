@@ -116,7 +116,7 @@ func _creer_frames_stalactites() -> void:
 func creer_stalactite() -> void:
 	var s := AnimatedSprite2D.new()
 	s.sprite_frames = frames_stalactites
-	s.scale = Vector2(0.15, 0.15)
+	s.scale = Vector2(0.1, 0.1)
 	s.position = Vector2(randf_range(50, 1230), -120)
 	var numero := randi_range(1, 4)
 	s.play("stalactite_%d" % numero)

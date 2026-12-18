@@ -3,35 +3,36 @@
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://ct1dgb50tk4im" path="res://img/fond_carte_noir.jpg" id="4_cuy7g"]
+[ext_resource type="Texture2D" uid="uid://c4sxlp0orikgx" path="res://img/fond_carte.jpeg" id="4_datav"]
 
 [node name="Carte" type="Node2D" unique_id=1587153756]
 script = ExtResource("1")
 nom_lieu = "carte"
 titre = "La carte"
-couleur_fond = Color(0.953, 0.937, 0.902, 1)
 dialogue_arrivee = "carte_intro"
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1156599101]
-position = Vector2(640, 600)
+position = Vector2(123, 650)
 
 [node name="DepuisMarche" type="Marker2D" parent="." unique_id=1794083139]
-position = Vector2(260, 400)
+position = Vector2(158, 211)
 
 [node name="DepuisRiviere" type="Marker2D" parent="." unique_id=2087347235]
-position = Vector2(640, 400)
+position = Vector2(675, 256)
 
 [node name="DepuisColline" type="Marker2D" parent="." unique_id=435964432]
-position = Vector2(1020, 400)
+position = Vector2(1010, 256)
 
 [node name="SortieMarche" parent="." unique_id=1222275881 instance=ExtResource("3")]
-position = Vector2(260, 230)
+position = Vector2(200, 105)
 destination = "res://scenes/lieu_1_marche.tscn"
 libelle = "Marché"
 message_bloque = "Va vers la foret."
 taille = Vector2(220, 150)
 
 [node name="SortieRiviere" parent="." unique_id=1416280338 instance=ExtResource("3")]
-position = Vector2(640, 230)
+position = Vector2(815, 245)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Rivière"
 drapeau_requis = "minijeu_tri_marche_reussi"
@@ -39,12 +40,22 @@ message_bloque = "Passe d'abord vers la foret magique !"
 taille = Vector2(220, 150)
 
 [node name="SortieColline" parent="." unique_id=678201527 instance=ExtResource("3")]
-position = Vector2(1020, 230)
+position = Vector2(1090, 150)
 destination = "res://scenes/lieu_3_colline.tscn"
 libelle = "Colline"
 drapeau_requis = "minijeu_bras_de_fer_reussi"
 message_bloque = "Il faut d'abord passer par le pont."
 taille = Vector2(220, 150)
 
-[node name="Joueur" parent="." unique_id=1241182829 instance=ExtResource("2")]
-position = Vector2(640, 600)
+[node name="Carte" type="Sprite2D" parent="." unique_id=345148601]
+position = Vector2(640, 360)
+texture = ExtResource("4_datav")
+
+[node name="carteMasque" type="Sprite2D" parent="." unique_id=853745993]
+visible = false
+position = Vector2(640, 360)
+texture = ExtResource("4_cuy7g")
+
+[node name="Joueur" parent="." unique_id=1241182829 node_paths=PackedStringArray("walk_mask") instance=ExtResource("2")]
+position = Vector2(123, 650)
+walk_mask = NodePath("../carteMasque")

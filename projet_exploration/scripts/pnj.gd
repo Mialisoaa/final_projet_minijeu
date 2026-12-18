@@ -21,6 +21,12 @@ extends Interactif
 func _ready() -> void:
 	if drapeau_apparition != "":
 		visible = GameState.a_drapeau(drapeau_apparition)
+		monitoring = visible
+		monitorable = visible
+	else:
+		visible = true
+		monitoring = true
+		monitorable = true
 
 	if drapeau_apres != "" and GameState.a_drapeau(drapeau_apres):
 		var sprite := get_node_or_null("Sprite2D")
@@ -29,6 +35,9 @@ func _ready() -> void:
 
 
 func interagir() -> void:
+	if drapeau_apparition != "" and not GameState.a_drapeau(drapeau_apparition):
+		return
+
 	var id := dialogue_id
 	var defi_reussi := dialogue_apres != "" and GameState.a_drapeau(drapeau_apres)
 	if defi_reussi:

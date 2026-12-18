@@ -43,6 +43,8 @@ drapeau_apres = "minijeu_esquive_reussi"
 couleur = Color(0.47843137, 0.30588236, 0.67058825, 0)
 lance_minijeu = true
 texture_defaite = ExtResource("6_morvan_defaite")
+monitoring = true
+monitorable = true
 
 [node name="Sprite2D" type="Sprite2D" parent="PnjTojo" unique_id=1111356222]
 position = Vector2(-0.9999999, -30.999996)

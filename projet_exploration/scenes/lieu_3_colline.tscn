@@ -8,8 +8,8 @@
 
 [node name="LieuColline" type="Node2D"]
 script = ExtResource("1")
-nom_lieu = "colline"
-titre = "La colline"
+nom_lieu = "Ville de glace"
+titre = "La ville de glace"
 couleur_fond = Color(0.882, 0.922, 0.796, 1)
 dialogue_arrivee = "colline_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_esquive.tscn"

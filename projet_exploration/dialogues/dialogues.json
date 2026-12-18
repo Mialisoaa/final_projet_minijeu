@@ -14,9 +14,9 @@
   "foret_magique": {
 	"nom": "",
 	"lignes": [
-	  { "nom": "Prince", "texte": "Je suis le prince. Je cherche la princesse Elya." },
+	  { "nom": "Le prince", "texte": "Je suis le prince. Je cherche la princesse Elya." },
 	  { "nom": "Orso", "texte": "Elya ? J’ai vu passer un nuage de givre vers le nord." },
-	  { "nom": "Prince", "texte": "Vers le pont ! Vous pouvez nous ouvrir le chemin ?" },
+	  { "nom": "Le prince", "texte": "Vers le pont ! Vous pouvez nous ouvrir le chemin ?" },
 	  { "nom": "Orso", "texte": "Je pourrais. Mais j’ai perdu mes lunettes et mon dîner est tout mélangé." },
 	  { "nom": "Lumi", "texte": "Vos lunettes sont sur votre tête." },
 	  { "nom": "Orso", "texte": "Ah ! Merveilleux. Reste le dîner." },
@@ -50,13 +50,13 @@
 	"lignes": [
 	  { "nom": "Orso", "texte": "Un dîner parfait ! Tu as l’œil, petite." },
 	  { "nom": "Orso", "texte": "Prends cette plume. Elle éclaire ce que la peur cache." },
-	  { "nom": "Prince", "texte": "Merci, Orso. Elle est toute chaude." },
+	  { "nom": "Le prince", "texte": "Merci, Orso. Elle est toute chaude." },
 	  { "nom": "Orso", "texte": "Au pont, ne traite jamais Grumbo de monstre." },
-	  { "nom": "Prince", "texte": "Promis." },
+	  { "nom": "Le prince", "texte": "Promis." },
 	  { "nom": "Lumi", "texte": "Le passage s’ouvre ! En avant !" }
 	]
   },
-  "riviere_arrivee": {
+  "pont_arrivee": {
 	"nom": "",
 	"lignes": [
 		{"nom": "Grumbo","texte": "STOP ! Personne ne passe sur mon pont !" },

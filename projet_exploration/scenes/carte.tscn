@@ -15,10 +15,6 @@ dialogue_arrivee = "carte_intro"
 [node name="Depart" type="Marker2D" parent="." unique_id=1156599101]
 position = Vector2(600, 682)
 
-[node name="Carte" type="Sprite2D" parent="." unique_id=345148601]
-position = Vector2(640, 360)
-texture = ExtResource("3_v674f")
-
 [node name="DepuisMarche" type="Marker2D" parent="." unique_id=1794083139]
 position = Vector2(350, 150)
 
@@ -36,7 +32,7 @@ message_bloque = "Va vers la foret."
 taille = Vector2(200, 150)
 
 [node name="SortieRiviere" parent="." unique_id=1416280338 instance=ExtResource("3")]
-position = Vector2(930, 245)
+position = Vector2(970, 245)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Rivière"
 drapeau_requis = "minijeu_tri_marche_reussi"
@@ -55,6 +51,10 @@ taille = Vector2(150, 120)
 visible = false
 position = Vector2(640, 360)
 texture = ExtResource("4_4esn3")
+
+[node name="Carte" type="Sprite2D" parent="." unique_id=345148601]
+position = Vector2(640, 360)
+texture = ExtResource("3_v674f")
 
 [node name="Joueur" parent="." unique_id=1241182829 node_paths=PackedStringArray("walk_mask") instance=ExtResource("2")]
 position = Vector2(600, 682)

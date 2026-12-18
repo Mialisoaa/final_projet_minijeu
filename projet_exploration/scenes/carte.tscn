@@ -57,5 +57,5 @@ position = Vector2(640, 360)
 texture = ExtResource("4_4esn3")
 
 [node name="Joueur" parent="." unique_id=1241182829 node_paths=PackedStringArray("walk_mask") instance=ExtResource("2")]
-position = Vector2(102, 682)
+position = Vector2(600, 682)
 walk_mask = NodePath("../carteMasque")

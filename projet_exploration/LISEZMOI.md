@@ -29,6 +29,7 @@ Si Godot propose de convertir le projet vers une version plus récente, acceptez
 | `scenes/joueur.tscn`, `pnj.tscn`, `sortie.tscn`, `borne.tscn` | Briques à instancier dans les lieux |
 | `scenes/minijeux/` | Un minijeu = une scène autonome |
 | `scripts/` | Le code (voir ci-dessous) |
+| `music/` | Musiques du jeu, dont la musique de fond de la carte |
 | `dialogues/dialogues.json` | Tous les textes des dialogues |
 
 ## Les briques de code

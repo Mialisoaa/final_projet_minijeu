@@ -16,12 +16,14 @@ const VIES = 3                # vies au départ
 const VITESSE_JOUEUR = 350.0  # pixels par seconde
 const VITESSE_CHUTE = 750.0   # vitesse des stalactites
 const DELAI = 0.3             # secondes entre deux stalactites
+const SEUIL_TREMBLEMENT := 7.0
 const OBJET_RECOMPENSE := "Cristal de liberté"
 const AIDE := "Esquive les stalactites !  ← →  ou  Q / D"
 
 var temps = DUREE
 var vies = VIES
 var minuteur = 0.0
+var _phase_tremblement := 0.0
 var stalactites = []  # liste des stalactites à l'écran
 var frames_stalactites := SpriteFrames.new()
 var _actif := false
@@ -52,6 +54,7 @@ func _process(delta: float) -> void:
 
 	temps -= delta
 	label_temps.text = str(maxi(ceili(temps), 0))
+	_actualiser_tremblement(delta)
 	if temps < DUREE - 3.0:
 		message.text = ""  # l'aide disparaît après 3 secondes
 
@@ -81,6 +84,20 @@ func _process(delta: float) -> void:
 		_finir(false, int(DUREE - maxf(temps, 0.0)))
 	elif temps <= 0:
 		_finir(true, vies)
+
+
+func _actualiser_tremblement(delta: float) -> void:
+	var progression := clampf((SEUIL_TREMBLEMENT - temps) / SEUIL_TREMBLEMENT, 0.0, 1.0)
+	if progression == 0.0:
+		position = Vector2.ZERO
+		return
+
+	_phase_tremblement += delta * lerpf(8.0, 30.0, progression)
+	var amplitude := 10.0 * progression
+	position = Vector2(
+		sin(_phase_tremblement) * amplitude,
+		sin(_phase_tremblement * 1.37) * amplitude,
+	)
 
 
 func _animer(sens: float) -> void:
@@ -131,6 +148,7 @@ func retirer(s) -> void:
 
 func _finir(reussi: bool, points: int) -> void:
 	_actif = false
+	position = Vector2.ZERO
 	message.text = "Gagné !" if reussi else "Perdu !"
 	if reussi:
 		GameState.ajouter_objet(OBJET_RECOMPENSE)

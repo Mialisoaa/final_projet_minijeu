@@ -1,19 +1,178 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dgalm2g0srxxg"]
 
-[ext_resource type="Script" path="res://scripts/minijeu_esquive.gd" id="1"]
+[ext_resource type="Script" uid="uid://cruxegconjnqx" path="res://scripts/minijeu_esquive.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://btm1x1dkn4ar6" path="res://img/lieu/Gemini_Generated_Image_77fe734d5c2dfec9 (1).jpeg" id="2_6xc8e"]
+[ext_resource type="Texture2D" uid="uid://cpx0t4ufds8w1" path="res://img/perso deplacement/face.png" id="3_face"]
+[ext_resource type="Texture2D" uid="uid://bhvpx5cevie10" path="res://img/perso deplacement/gauche.png" id="4_gauche"]
+[ext_resource type="Texture2D" uid="uid://cnt1um4smbtxf" path="res://img/perso deplacement/droite.png" id="5_droite"]
 
-[node name="MinijeuEsquive" type="Node2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_face_0"]
+atlas = ExtResource("3_face")
+region = Rect2(0, 0, 250, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_face_1"]
+atlas = ExtResource("3_face")
+region = Rect2(250, 0, 250, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_face_2"]
+atlas = ExtResource("3_face")
+region = Rect2(500, 0, 250, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_face_3"]
+atlas = ExtResource("3_face")
+region = Rect2(750, 0, 250, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_face_4"]
+atlas = ExtResource("3_face")
+region = Rect2(1000, 0, 250, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_face_5"]
+atlas = ExtResource("3_face")
+region = Rect2(1250, 0, 250, 278)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gauche_0"]
+atlas = ExtResource("4_gauche")
+region = Rect2(0, 0, 250, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gauche_1"]
+atlas = ExtResource("4_gauche")
+region = Rect2(250, 0, 250, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gauche_2"]
+atlas = ExtResource("4_gauche")
+region = Rect2(500, 0, 250, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gauche_3"]
+atlas = ExtResource("4_gauche")
+region = Rect2(750, 0, 250, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gauche_4"]
+atlas = ExtResource("4_gauche")
+region = Rect2(1000, 0, 250, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gauche_5"]
+atlas = ExtResource("4_gauche")
+region = Rect2(1250, 0, 250, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droite_0"]
+atlas = ExtResource("5_droite")
+region = Rect2(0, 0, 250, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droite_1"]
+atlas = ExtResource("5_droite")
+region = Rect2(250, 0, 250, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droite_2"]
+atlas = ExtResource("5_droite")
+region = Rect2(500, 0, 250, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droite_3"]
+atlas = ExtResource("5_droite")
+region = Rect2(750, 0, 250, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droite_4"]
+atlas = ExtResource("5_droite")
+region = Rect2(1000, 0, 250, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droite_5"]
+atlas = ExtResource("5_droite")
+region = Rect2(1250, 0, 250, 280)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_esquive"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_face_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_face_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_face_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_face_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_face_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_face_5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gauche_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gauche_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gauche_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gauche_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gauche_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gauche_5")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droite_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droite_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droite_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droite_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droite_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droite_5")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 7.0
+}]
+
+[node name="MinijeuEsquive" type="Node2D" unique_id=1499055269]
 script = ExtResource("1")
 nom_minijeu = "esquive"
 
-[node name="Joueur" type="ColorRect" parent="."]
-offset_left = 600.0
-offset_top = 620.0
-offset_right = 680.0
-offset_bottom = 680.0
-color = Color(0.8, 0.4, 0.1, 1)
+[node name="Fond" type="Sprite2D" parent="." unique_id=938626826]
+position = Vector2(640, 360)
+texture = ExtResource("2_6xc8e")
 
-[node name="Temps" type="Label" parent="."]
+[node name="Joueur" type="ColorRect" parent="." unique_id=1727759718]
+offset_left = 600.0
+offset_top = 517.0
+offset_right = 680.0
+offset_bottom = 577.0
+color = Color(1, 1, 1, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Joueur" unique_id=939647119]
+position = Vector2(40, 30)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_esquive")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Temps" type="Label" parent="." unique_id=1095513065]
 offset_left = 600.0
 offset_top = 40.0
 offset_right = 680.0
@@ -21,14 +180,14 @@ offset_bottom = 80.0
 text = "45"
 horizontal_alignment = 1
 
-[node name="Vies" type="Label" parent="."]
+[node name="Vies" type="Label" parent="." unique_id=1203237062]
 offset_left = 40.0
 offset_top = 40.0
 offset_right = 240.0
 offset_bottom = 80.0
 text = "Vies : 3"
 
-[node name="Message" type="Label" parent="."]
+[node name="Message" type="Label" parent="." unique_id=1935868713]
 offset_left = 340.0
 offset_top = 300.0
 offset_right = 940.0

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://o6utd4fkabo8" path="res://img/perso/Morvan.png" id="5_ojbia"]
 
 [node name="LieuColline" type="Node2D" unique_id=627786916]
 script = ExtResource("1")
@@ -32,13 +33,18 @@ libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
 [node name="PnjTojo" parent="." unique_id=1938582469 instance=ExtResource("3")]
-position = Vector2(640, 250)
+position = Vector2(641, 214)
 nom_affiche = "Morvan"
 dialogue_id = "colline_tojo"
 dialogue_apres = "colline_tojo_apres"
 drapeau_apres = "minijeu_tri_colline_reussi"
-couleur = Color(0.478, 0.306, 0.671, 1)
+couleur = Color(0.47843137, 0.30588236, 0.67058825, 0)
 lance_minijeu = true
+
+[node name="Sprite2D" type="Sprite2D" parent="PnjTojo" unique_id=1111356222]
+position = Vector2(-0.9999999, -30.999996)
+scale = Vector2(0.17, 0.17)
+texture = ExtResource("5_ojbia")
 
 [node name="Borne" parent="." unique_id=841861038 instance=ExtResource("5")]
 visible = false

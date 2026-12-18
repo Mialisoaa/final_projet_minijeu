@@ -23,15 +23,18 @@ var temps = DUREE
 var vies = VIES
 var minuteur = 0.0
 var stalactites = []  # liste des stalactites à l'écran
+var frames_stalactites := SpriteFrames.new()
 var _actif := false
 
 @onready var joueur = $Joueur
+@onready var sprite_joueur = $Joueur/AnimatedSprite2D
 @onready var label_temps = $Temps
 @onready var label_vies = $Vies
 @onready var message = $Message
 
 
 func _ready() -> void:
+	_creer_frames_stalactites()
 	label_temps.text = str(ceili(temps))
 	label_vies.text = "Vies : " + str(vies)
 	message.text = AIDE
@@ -56,6 +59,7 @@ func _process(delta: float) -> void:
 	var sens := clampf(Input.get_axis("ui_left", "ui_right") + Input.get_axis("gauche", "droite"), -1.0, 1.0)
 	joueur.position.x += sens * VITESSE_JOUEUR * delta
 	joueur.position.x = clamp(joueur.position.x, 0, 1280 - joueur.size.x)
+	_animer(sens)
 
 	# nouvelle stalactite toutes les DELAI secondes
 	minuteur += delta
@@ -66,7 +70,7 @@ func _process(delta: float) -> void:
 	# chute des stalactites
 	for s in stalactites.duplicate():
 		s.position.y += VITESSE_CHUTE * delta
-		if s.get_rect().intersects(joueur.get_rect()):
+		if _rect_obstacle(s).intersects(joueur.get_global_rect()):
 			retirer(s)
 			vies -= 1
 			label_vies.text = "Vies : " + str(maxi(vies, 0))
@@ -79,11 +83,43 @@ func _process(delta: float) -> void:
 		_finir(true, vies)
 
 
+func _animer(sens: float) -> void:
+	var animation := "idle" if sens == 0.0 else ("walk_left" if sens < 0.0 else "walk_right")
+	if sprite_joueur.animation != animation:
+		sprite_joueur.play(animation)
+
+
+func _rect_obstacle(stalactite: AnimatedSprite2D) -> Rect2:
+	var texture := stalactite.sprite_frames.get_frame_texture(
+		stalactite.animation,
+		stalactite.frame,
+	)
+	var taille := texture.get_size() * stalactite.scale
+	return Rect2(stalactite.global_position - taille / 2.0, taille)
+
+
+func _creer_frames_stalactites() -> void:
+	var fichiers := [
+		"res://img/obstacle/Stalactite.png",
+		"res://img/obstacle/Stalactite (2).png",
+		"res://img/obstacle/Stalactite (3).png",
+		"res://img/obstacle/Stalactite (4).png",
+	]
+	for i in range(fichiers.size()):
+		var nom := "stalactite_%d" % (i + 1)
+		frames_stalactites.add_animation(nom)
+		frames_stalactites.set_animation_loop(nom, false)
+		frames_stalactites.set_animation_speed(nom, 1.0)
+		frames_stalactites.add_frame(nom, load(fichiers[i]))
+
+
 func creer_stalactite() -> void:
-	var s = ColorRect.new()
-	s.size = Vector2(30, 60)
-	s.color = Color(0.6, 0.8, 1)
-	s.position = Vector2(randf_range(0, 1250), -60)
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = frames_stalactites
+	s.scale = Vector2(0.15, 0.15)
+	s.position = Vector2(randf_range(50, 1230), -120)
+	var numero := randi_range(1, 4)
+	s.play("stalactite_%d" % numero)
 	add_child(s)
 	stalactites.append(s)
 
